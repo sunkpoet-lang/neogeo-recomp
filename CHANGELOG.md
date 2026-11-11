@@ -4,6 +4,10 @@
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 
+## [2026-11-11] - The in-game chat is the players'
+
+- fix: spectators neither write in nor see the in-game chat: the host relays none to them and ignores theirs, and a spectator's game shows no chat box, lines or notice; Mute spectators and the "(spec)" marking are removed (checked with two spectators of a KOF '97 match: each player got the other's lines once, the spectators got none)
+
 ## [2026-11-10] - Online strip
 
 - fix: a stranger's garbage hello no longer ends the host's match (taken as the peer only if it is this game's; refusals once a second per address; pending hellos capped); checked with 455 000-515 800 hostile packets per KOF '97 match, both sides equal

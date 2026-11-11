@@ -942,18 +942,7 @@ void NeoGeoOnline::Pump() {
         }
     }
     m_socket->forRelay.clear();
-    for (const auto &[name, kind, payload] : m_socket->fromWatchers) {
-        for (Spectator &one : m_spectators) {
-            if (one.name != name) {
-                continue;
-            }
-            if (kind == 'U') {
-                one.relay->Receive(kind, payload.data(), payload.size(), NowMs());
-            } else {
-                one.own->Receive(kind, payload.data(), payload.size(), NowMs());
-            }
-        }
-    }
+    // (match-spectators 7.1) a spectator's chat is ignored: not received, acknowledged, shown, relayed or logged
     m_socket->fromWatchers.clear();
 }
 
@@ -1243,10 +1232,7 @@ void NeoGeoOnline::StatRows(std::vector<std::string> &right, std::string &left) 
 recomp::chat::Channel::Said NeoGeoOnline::ChatSay(const std::string &text, std::string &line) {
     if(m_options.matchFlow&&Recovering())return recomp::chat::Channel::Said::Wait;
     const auto said = m_chat ? m_chat->Say(text, NowMs(), &line) : recomp::chat::Channel::Said::Empty;
-    if (said == recomp::chat::Channel::Said::Sent && ChatHost()) {
-        RelayLine(0, ChatName(0), line, ""); // (match-spectators: the host's line to the spectators too)
-    }
-    return said;
+    return said;  // (match-spectators 7.1: to the other player only; spectators get no chat)
 }
 
 std::vector<std::string> NeoGeoOnline::ChatHeard() {
@@ -1262,25 +1248,14 @@ std::vector<NeoGeoOnline::Heard> NeoGeoOnline::ChatHeardLines() {
     std::vector<Heard> lines;
     if (m_chat) {
         for (std::string &text : m_chat->TakeHeard()) {
-            if (ChatHost()) {
-                RelayLine(1, ChatName(1), text, "");
-            }
             lines.push_back({"", std::move(text), false});
         }
     }
-    if (ChatHost()) {
-        for (Spectator &one : m_spectators) {
-            for (std::string &text : one.own->TakeHeard()) {
-                const std::string name = one.nick.empty() ? "Spectator" : one.nick;
-                RelayLine(2, name, text, one.name);
-                lines.push_back({name, std::move(text), true});
-            }
-        }
-    } else if (m_relay) {
-        for (ChatRelay::Line &one : m_relay->Take()) {
-            lines.push_back({one.name.empty() ? (one.role == 2 ? "Spectator" : one.role == 0 ? "Player 1" : "Player 2") : one.name,
-                             std::move(one.text), one.role == 2});
-        }
+    // (match-spectators 7.1, 11 November 2026: the in-game chat is the players'. The host relays nothing to spectators
+    // and takes nothing from them, and a relay's lines from a host are not shown. The messages' role and origin fields
+    // stay, for a later game with more than two players)
+    if (m_relay) {
+        m_relay->Take();
     }
     return lines;
 }
@@ -1323,8 +1298,10 @@ bool NeoGeoOnline::ChatHost() const {
     return m_options.mode == OnlineOptions::Mode::Host;
 }
 
+// (match-spectators 7.2, 11 November 2026: the in-game chat is the players': a spectator's game has none, no key,
+// box, lines or notice)
 bool NeoGeoOnline::ChatReady() const {
-    return m_chat && m_heard && m_status == Status::Playing;
+    return m_chat && m_heard && m_status == Status::Playing && !Spectating();
 }
 
 bool NeoGeoOnline::ChatOver() const {
