@@ -58,8 +58,12 @@ The first native training session is available for the original `kof98` set. Ope
 Coins/Start are supplied through the normal controls; P1 chooses both teams.
 During verified two-human battle, the first slice offers living-fighter health
 refill, a clock held at 60, and a P2 dummy that stands, crouches, guards or guards
-low. Guard direction follows the verified facing flag. POW is displayed read-only;
-MAX refill is deliberately not implemented yet.
+low. Guard direction follows the verified facing flag.
+
+**Features > Training > Resources** refills health (always full, or filled up again once a combo ends and the side
+is out of hitstun) and the POW gauge (always full, or filled up), for both players or only P1 or P2, at a chosen
+speed (Normal 4 points a frame, Instant, Fast 8, Slow 1), as fbneo-training-mode's refills do. In Advanced the game
+turns a full gauge into a stock as it would; forcing MAX mode on is not implemented.
 
 **Reset round**, Backspace or an unbound controller left shoulder restores the
 first verified battle checkpoint. **End training** disables practice effects and
@@ -143,7 +147,7 @@ The native Training menu groups existing verified controls into six sections:
 | Section | Controls |
 | --- | --- |
 | Session | Start, reset, end and session switch |
-| Resources | Health refill and infinite time; meter remains read-only |
+| Resources | Health and meter refills (side and speed) and infinite time |
 | Dummy | Stand, crouch, guard and low guard |
 | Recordings | Three slots, recording, playback and clearing |
 | Hitboxes | Body, projectile and partial throw-attempt views |

@@ -6,6 +6,7 @@
 
 ## [2026-11-29] - KOF family hidden characters and KOF98 training fixes
 
+- feat(training): KOF98 health and meter refills for both players or only P1 or P2, at Normal, Instant, Fast or Slow speed, and a meter that fills up instead of always full (games/kof98/src/refill.h, test kof98_refill; the defaults keep the earlier behaviour), with the README and the neogeo-training change updated
 - merge: bring 6ef29f4 (the in-game chat kept to the players, ForkAde's pinned Neo Geo revision) into the KOF family branch, keeping the input panel option; the KOF95 spectator check now expects spectators to get no chat and their lines to reach nobody (checked on KOF95 and KOF97)
 - docs: record the KOF97 hidden-character codes in its README (images/orochi.png) and the hidden characters for the KOF family in the OpenSpec change (tasks 6.4, 6.5, validation)
 - feat(kof98): open Omega Rugal as the home versions do (hold Start and pick Rugal, either player; games/kof98/src/omega_rugal.h, test kof98_omega_rugal), with a hidden characters section in the KOF98 README

@@ -1010,3 +1010,15 @@ hashes and sound byte for byte the same as Codex's accepted `work/kof98-response
 
 Not done: recording P1 or both sides, the replay editor, refill speed and maximum settings, stun, input delay and
 missions; KOF2002 and Magic Plus II do not have these additions. No window or pad test yet.
+
+## KOF98: refill side and speed — 29 November 2026 (Claude)
+
+- games/kof98/src/refill.h: health (Off, Always full, After combo) and meter (Off, Always full, Fill up) for Both, P1 or
+  P2, at Normal 4, Instant, Fast 8 or Slow 1 points a frame. The defaults (Both, Normal) are the earlier behaviour; the
+  old "Meter always full" switch is the new Meter's "Always full" (same saved value 1).
+- tests/kof98_refill_test.cpp (15 cases, assert on): sides, speeds, the cap at 0x67/0x80, no refill during a combo or
+  for a knocked-out side, off. ctest in build/kof98: 17/17.
+- Native, headless (`build/rf`, one scripted training session: P1 picks both teams, then hits the dummy; the training
+  HUD's HP/POW read-outs every 20 frames from frame 6040): Both/Normal, the dummy's HP back from 92 to 103 and both
+  gauges from 2/28 to 128 within 40 frames; P1 only, the dummy left at HP 82, POW 4 while P1 refills; Slow, about one
+  point a frame. Not checked: Advanced stocks after a filled gauge beyond what the read-outs show, a real window.

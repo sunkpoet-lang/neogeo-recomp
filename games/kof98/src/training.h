@@ -12,6 +12,7 @@
 #include "random_guard.h"
 #include "recovery.h"
 #include "combo.h"
+#include "refill.h"
 
 namespace cps2recomp::kof98::training {
 inline bool Active(){return !TheGame().online&&!TheGame().replayPlayback&&FeatureOn("training_session");}
@@ -169,12 +170,7 @@ inline void After(NeoGeo& b){
     if(!Active())return;
     if(Ready(b)){
         state.combo.Next(b.Peek8(0x108439),b.Peek8(0x1084b0)!=0);
-        const int health=FeatureValue("training_health");
-        if(health==1)for(auto at:{0x108239u,0x108439u}){const auto hp=b.Peek8(at);if(hp>0&&hp<=0x68)b.Poke8(at,0x67);}
-        // (after combo: a side not in hitstun, its attacker's combo counter on it at 0, fills up a few points a frame)
-        if(health==2)for(int p=0;p<2;++p){const uint32_t at=p?0x108439u:0x108239u;const auto hp=b.Peek8(at);
-            if(hp>0&&hp<0x67&&b.Peek8(p?0x1084b0u:0x1082b0u)==0)b.Poke8(at,uint8_t(hp+4>0x67?0x67:hp+4));}
-        if(FeatureOn("training_meter"))for(auto at:{0x1081e8u,0x1083e8u})b.Poke8(at,0x80);
+        Refill(b,FeatureValue("training_health"),FeatureValue("training_meter"),FeatureValue("training_refill_side"),FeatureValue("training_refill_speed"));
         if(FeatureOn("training_time"))b.Poke16(0x10a83a,0x6000);
     }
     RefreshHud(b);
@@ -210,7 +206,9 @@ inline void Register(){
     g.features.insert(g.features.end(),{
         {"training_session","Session","Training session","Offline practice; P1 chooses both teams.",own|kFeatureSession},
         {"training_health","Resources","Refill health","Always full, or filled up again once a combo ends (the side is out of hitstun).",aid,{"Off","Always full","After combo"}},
-        {"training_meter","Resources","Meter always full","Keeps both power gauges full during battle.",aid},
+        {"training_meter","Resources","Meter","Always full, or filled up at the refill speed (the game turns a full gauge into a stock in Advanced as it would).",aid,{"Off","Always full","Fill up"}},
+        {"training_refill_side","Resources","Refill side","Which players' health and meter the refills above apply to.",aid,{"Both","P1","P2"}},
+        {"training_refill_speed","Resources","Refill speed","Points a frame for the after-combo health refill and the meter's fill up.",aid,{"Normal","Instant","Fast","Slow"}},
         {"training_time","Resources","Infinite time","Holds the verified KOF98 clock.",aid},
         {"training_dummy","Dummy","Behaviour","Random modes choose one saved guard/pass intention; select standing or low explicitly.",aid,{"Stand","Crouch","Guard","Low guard","Random guard","Random low guard"}},
         {"training_response","Dummy","Recovery response","Play selected slot once after conservative recovery. Not first-frame reversal; airborne includes swept hits.",aid,{"Off","After block","After hit","After airborne hit","After any"}},
@@ -250,6 +248,6 @@ inline void Register(){
         {"training_hud_combo","HUD","Combo counter","The dummy's combo: hits, last hit's damage and the total.",aid,{"Show","Hide"}},
         {"training_hud_history","HUD","Input history","The last six inputs in fighting notation (6 forward), buttons and frames held.",aid,{"Hide","P1","P2","Both"}}});
     g.commands.push_back({"training_hud_restore","HUD","Restore HUD defaults","Restore presentation only; leave drills and global inputs unchanged.",nullptr});h.commands.push_back(RestoreHud);
-    TrainingAids({"training_health","training_meter","training_hud_combo","training_hud_history","training_time","training_dummy","training_response","training_hud","training_slot","training_playback","training_box_hurt","training_box_attack","training_box_guard","training_box_push","training_box_axes","training_box_projectile","training_box_throw"});
+    TrainingAids({"training_health","training_meter","training_refill_side","training_refill_speed","training_hud_combo","training_hud_history","training_time","training_dummy","training_response","training_hud","training_slot","training_playback","training_box_hurt","training_box_attack","training_box_guard","training_box_push","training_box_axes","training_box_projectile","training_box_throw"});
 }
 }
