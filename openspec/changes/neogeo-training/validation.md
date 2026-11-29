@@ -1048,3 +1048,13 @@ missions; KOF2002 and Magic Plus II do not have these additions. No window or pa
   (Advanced/Extra, side, MAX held only once activated); ctest 18/18.
 - Native (`build/mx/on`, `stocksonly`, `x2`): with both options, MAX activated at frame 6300 is still on at 7800 with
   the stocks full; with stocks only, MAX ends as usual; side P2 leaves P1 without stocks, so its A+B+C does nothing.
+
+## KOF98: health cap, and the stun search — 29 November 2026 (Claude)
+
+- Health up to (refill.h HealthCap: 0x67, 3/4, 1/2, 1/4, 1/10 of it): unit cases in kof98_refill; ctest 18/18. Native
+  (`build/rf/cap`, 50%): both fighters at HP 51 with half bars; the dummy hit to 40 comes back to 51 and no higher.
+- Stun, not found. Probe build, scripted training fights (`build/st`, `build/st2`, RAM every 10-20 frames): 0x108477
+  (P2) is set on each hit (99, 105, 111, 117: rising by 6 every few hits) and falls 1 a frame; 0x1084db/0x1084dd move
+  by one on some hits. Holding 0x108477 at 240, or 0x1084db/0x1084dd at 0, for 300 frames of hits made no dizzy, and
+  40+ hits in the corner (`st2`) did not dizzy the dummy either (it jumps out). No dizzy was produced, so no address is
+  claimed; a stun option waits for a run that actually dizzies a fighter.

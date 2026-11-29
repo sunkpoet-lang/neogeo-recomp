@@ -36,7 +36,11 @@ int main() {
     { auto b = Hurt(0x30, 0x40); b.ram[HIT_ON_P2] = 2; Refill(b, 2, 0, 0, 0);
       assert(b.Peek8(HP2) == 0x40 && b.Peek8(HP1) == 0x34); }                                                      // in a combo
     { auto b = Hurt(0x30, 0x40); b.ram[HIT_ON_P1] = 1; Refill(b, 2, 0, 0, 0); assert(b.Peek8(HP1) == 0x30); }
-    { auto b = Hurt(0, 0x40); Refill(b, 1, 0, 0, 0); assert(b.Peek8(HP1) == 0); }                                 // KO'd: left
+    { auto b = Hurt(0, 0x40); Refill(b, 1, 0, 0, 0); assert(b.Peek8(HP1) == 0); }
+    { auto b = Hurt(0x30, 0x60); Refill(b, 1, 0, 0, 0, 2); assert(b.Peek8(HP1) == 0x33 && b.Peek8(HP2) == 0x33); }  // always: 50%
+    { auto b = Hurt(0x10, 0x60); Refill(b, 2, 0, 0, 0, 2); assert(b.Peek8(HP1) == 0x14 && b.Peek8(HP2) == 0x33); }  // after combo: up to, down to
+    { auto b = Hurt(0x31, 0x40); Refill(b, 2, 0, 0, 0, 2); assert(b.Peek8(HP1) == 0x33); }                           // capped at 50%
+    { auto b = Hurt(0x60, 0x60); b.ram[HIT_ON_P1] = 1; Refill(b, 2, 0, 0, 0, 2); assert(b.Peek8(HP1) == 0x60); }       // not during a combo                                 // KO'd: left
     { auto b = Hurt(0x30, 0x40, 0x10, 0x7e); Refill(b, 0, 1, 0, 0); assert(b.Peek8(POW1) == 0x80 && b.Peek8(POW2) == 0x80); }
     { auto b = Hurt(0x30, 0x40, 0x10, 0x7e); Refill(b, 0, 2, 0, 0); assert(b.Peek8(POW1) == 0x14 && b.Peek8(POW2) == 0x80); }
     { auto b = Hurt(0x30, 0x40, 0x10, 0x7e); Refill(b, 0, 2, 2, 0); assert(b.Peek8(POW1) == 0x10 && b.Peek8(POW2) == 0x80); }

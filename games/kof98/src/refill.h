@@ -9,6 +9,7 @@
 //   side    Both, P1, P2
 //   speed   points a frame for the after-combo refill and the meter's fill up: Normal 4 (the first slice's), Instant,
 //           Fast 8, Slow 1
+//   cap     the health the refills fill up to: Full (0x67), 75%, 50%, 25%, 10%; a side above it is brought down to it
 // and, in Advanced only (read in this port's RAM: each fighter's mode 0x1082d5/0x1084d5, 0 Advanced, 1 Extra), the
 // stocks (0x1082e3/0x1084e3, three at most) kept full and an activated MAX (A+B+C: the flag 0x10 in 0x1081ed/0x1083ed,
 // its timer the word at 0x1081ea/0x1083ea, from 0x4000 down) kept from running out. fbneo-training-mode's kof98
@@ -22,15 +23,23 @@ inline int RefillStep(int choice) {
     return steps[choice >= 0 && choice < 4 ? choice : 0];
 }
 
-template <class Board> void Refill(Board& b, int health, int meter, int side, int speed) {
+inline uint8_t HealthCap(int choice) {
+    constexpr uint8_t caps[] = {0x67, 0x67 * 3 / 4, 0x67 / 2, 0x67 / 4, 0x67 / 10};
+    return caps[choice >= 0 && choice < 5 ? choice : 0];
+}
+
+template <class Board> void Refill(Board& b, int health, int meter, int side, int speed, int cap = 0) {
     const int step = RefillStep(speed);
+    const uint8_t top = HealthCap(cap);
     for (int p = 0; p < 2; ++p) {
         if (side != 0 && side != p + 1) continue;
         const uint32_t at = p ? 0x108439u : 0x108239u;
         const uint8_t hp = b.Peek8(at);
-        if (health == 1 && hp > 0 && hp <= 0x68) b.Poke8(at, 0x67);
-        if (health == 2 && hp > 0 && hp < 0x67 && b.Peek8(p ? 0x1084b0u : 0x1082b0u) == 0)
-            b.Poke8(at, uint8_t(hp + step > 0x67 ? 0x67 : hp + step));
+        if (health == 1 && hp > 0 && hp <= 0x68) b.Poke8(at, top);
+        if (health == 2 && hp > 0 && b.Peek8(p ? 0x1084b0u : 0x1082b0u) == 0) {
+            if (hp > top && hp <= 0x68) b.Poke8(at, top);
+            else if (hp < top) b.Poke8(at, uint8_t(hp + step > top ? top : hp + step));
+        }
         const uint32_t pow = p ? 0x1083e8u : 0x1081e8u;
         const uint8_t now = b.Peek8(pow);
         if (meter == 1) b.Poke8(pow, 0x80);

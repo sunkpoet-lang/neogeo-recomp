@@ -188,7 +188,7 @@ inline void After(NeoGeo& b){
     if(!Active())return;
     if(Ready(b)){
         state.combo.Next(b.Peek8(0x108439),b.Peek8(0x1084b0)!=0);
-        Refill(b,FeatureValue("training_health"),FeatureValue("training_meter"),FeatureValue("training_refill_side"),FeatureValue("training_refill_speed"));
+        Refill(b,FeatureValue("training_health"),FeatureValue("training_meter"),FeatureValue("training_refill_side"),FeatureValue("training_refill_speed"),FeatureValue("training_health_cap"));
         Stocks(b,FeatureOn("training_stocks"),FeatureOn("training_max"),FeatureValue("training_refill_side"));
         if(FeatureOn("training_time"))b.Poke16(0x10a83a,0x6000);
     }
@@ -226,6 +226,7 @@ inline void Register(){
         {"training_session","Session","Training session","Offline practice; P1 chooses both teams.",own|kFeatureSession},
         {"training_health","Resources","Refill health","Always full, or filled up again once a combo ends (the side is out of hitstun).",aid,{"Off","Always full","After combo"}},
         {"training_meter","Resources","Meter","Always full, or filled up at the refill speed (the game turns a full gauge into a stock in Advanced as it would).",aid,{"Off","Always full","Fill up"}},
+        {"training_health_cap","Resources","Health up to","The health the refills fill up to (a side above it is brought down): practise finishing a low-health opponent.",aid,{"Full","75%","50%","25%","10%"}},
         {"training_stocks","Resources","Stocks always full","Advanced: keeps three stocks (Extra has none).",aid},
         {"training_max","Resources","MAX never runs out","Advanced: once MAX is activated (A+B+C), its timer stays full.",aid},
         {"training_refill_side","Resources","Refill side","Which players' health, meter, stocks and MAX the options above apply to.",aid,{"Both","P1","P2"}},
@@ -270,6 +271,6 @@ inline void Register(){
         {"training_hud_combo","HUD","Combo counter","The dummy's combo: hits, last hit's damage and the total.",aid,{"Show","Hide"}},
         {"training_hud_history","HUD","Input history","The last six inputs in fighting notation (6 forward), buttons and frames held.",aid,{"Hide","P1","P2","Both"}}});
     g.commands.push_back({"training_hud_restore","HUD","Restore HUD defaults","Restore presentation only; leave drills and global inputs unchanged.",nullptr});h.commands.push_back(RestoreHud);
-    TrainingAids({"training_health","training_meter","training_stocks","training_max","training_refill_side","training_refill_speed","training_hud_combo","training_hud_history","training_time","training_dummy","training_response","training_hud","training_slot","training_playback","training_record_side","training_box_hurt","training_box_attack","training_box_guard","training_box_push","training_box_axes","training_box_projectile","training_box_throw"});
+    TrainingAids({"training_health","training_meter","training_health_cap","training_stocks","training_max","training_refill_side","training_refill_speed","training_hud_combo","training_hud_history","training_time","training_dummy","training_response","training_hud","training_slot","training_playback","training_record_side","training_box_hurt","training_box_attack","training_box_guard","training_box_push","training_box_axes","training_box_projectile","training_box_throw"});
 }
 }

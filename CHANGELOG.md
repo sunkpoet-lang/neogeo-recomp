@@ -6,6 +6,7 @@
 
 ## [2026-11-29] - KOF family hidden characters and KOF98 training fixes
 
+- feat(training): KOF98 health refills fill up to a chosen cap (Full, 75%, 50%, 25%, 10%) to practise finishing a low-health opponent, with unit cases in kof98_refill; the neogeo-training change records it and the stun search, which found no address (no run dizzied the dummy)
 - feat(training): KOF98 stocks always full and an activated MAX that never runs out, for Advanced fighters only and the chosen refill side; the stock, MAX and mode addresses read natively (fbneo-training-mode's MAX offsets do not match this set), with unit cases in kof98_refill, the README and the neogeo-training change updated
 - feat(training): KOF98 slots record P1 or both sides as well as the dummy; a P1 slot plays P1 back while controller 2 plays P2, Both plays both (games/kof98/src/side_tapes.h, test kof98_side_tapes; earlier save states load with every slot as the dummy's), with the README and the neogeo-training change updated
 - feat(training): KOF98 health and meter refills for both players or only P1 or P2, at Normal, Instant, Fast or Slow speed, and a meter that fills up instead of always full (games/kof98/src/refill.h, test kof98_refill; the defaults keep the earlier behaviour), with the README and the neogeo-training change updated
