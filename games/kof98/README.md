@@ -21,6 +21,19 @@ sets and settings. Local peer/rollback checks are distinct from real Internet ac
 under openspec/changes/neo-kof98 for the exact tested scope. No deployment replaces the working beta automatically.
 
 
+## Hidden characters
+
+The alternate versions are chosen as on the board: with the cursor on the character, hold Start and press any button.
+Arcade guides list Kyo in his '95 style, the Art of Fighting characters (Ryo, Robert, Yuri), the Real Bout 2 versions (Terry,
+Andy, Mai, Billy) and the Orochi team (Chris, Shermie, Yashiro); Kyo is the one checked here. Their portraits look the same as the normal ones; the
+game marks each such pick in a byte at 0x10a85a (a bit per pick), checked with scripted input on Kyo against a run
+without Start.
+
+Omega Rugal cannot be chosen on the MVS program (Start on Rugal leaves 0x10a85a at 0); this port opens him as the
+home versions do: hold Start and pick Rugal with any button, for either player (src/omega_rugal.h sets his pick's
+bit, a RAM fact TCRF documents). Checked with scripted input against the same picks without Start, for both players,
+and through a recorded replay; a button tapped for a single frame does not take.
+
 ## Optional ForkAde match flow
 
 `--forkade-online` explicitly enables the native Esc-menu Host/Stop flow,
