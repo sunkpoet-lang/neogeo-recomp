@@ -17,6 +17,14 @@ static Board Hurt(uint8_t hp1, uint8_t hp2, uint8_t pow1 = 0, uint8_t pow2 = 0) 
 
 int main() {
     using cps2recomp::kof98::training::Refill;
+    using cps2recomp::kof98::training::Stocks;
+    { Board b; Stocks(b, true, false, 0); assert(b.Peek8(0x1082e3) == 3 && b.Peek8(0x1084e3) == 3); }            // Advanced: full
+    { Board b; b.ram[0x1082d5] = 1; Stocks(b, true, false, 0); assert(b.Peek8(0x1082e3) == 0 && b.Peek8(0x1084e3) == 3); } // Extra
+    { Board b; Stocks(b, true, false, 2); assert(b.Peek8(0x1082e3) == 0 && b.Peek8(0x1084e3) == 3); }           // P2 only
+    { Board b; b.ram[0x1081ed] = 0x10; b.ram[0x1081ea] = 0x20; b.ram[0x1081eb] = 0xc0; Stocks(b, false, true, 0);
+      assert(b.Peek8(0x1081ea) == 0x40 && b.Peek8(0x1081eb) == 0 && b.Peek8(0x1082e3) == 0); }                  // MAX held
+    { Board b; b.ram[0x1081ea] = 0x20; Stocks(b, false, true, 0); assert(b.Peek8(0x1081ea) == 0x20); }          // not activated
+    { Board b; b.ram[0x1081ed] = 0x10; b.ram[0x1081ea] = 0x20; Stocks(b, false, false, 0); assert(b.Peek8(0x1081ea) == 0x20); }
     { auto b = Hurt(0x30, 0x40); Refill(b, 1, 0, 0, 0); assert(b.Peek8(HP1) == 0x67 && b.Peek8(HP2) == 0x67); }  // always full
     { auto b = Hurt(0x30, 0x40); Refill(b, 1, 0, 1, 0); assert(b.Peek8(HP1) == 0x67 && b.Peek8(HP2) == 0x40); }  // P1 only
     { auto b = Hurt(0x30, 0x40); Refill(b, 1, 0, 2, 0); assert(b.Peek8(HP1) == 0x30 && b.Peek8(HP2) == 0x67); }  // P2 only

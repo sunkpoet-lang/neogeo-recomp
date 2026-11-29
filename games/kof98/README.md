@@ -63,7 +63,8 @@ low. Guard direction follows the verified facing flag.
 **Features > Training > Resources** refills health (always full, or filled up again once a combo ends and the side
 is out of hitstun) and the POW gauge (always full, or filled up), for both players or only P1 or P2, at a chosen
 speed (Normal 4 points a frame, Instant, Fast 8, Slow 1), as fbneo-training-mode's refills do. In Advanced the game
-turns a full gauge into a stock as it would; forcing MAX mode on is not implemented.
+turns a full gauge into a stock as it would; **Stocks always full** keeps three stocks and **MAX never runs out** keeps
+an activated MAX (A+B+C) from timing out. Both apply only to Advanced fighters (Extra has no stocks).
 
 **Reset round**, Backspace or an unbound controller left shoulder restores the
 first verified battle checkpoint. **End training** disables practice effects and

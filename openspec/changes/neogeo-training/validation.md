@@ -1035,3 +1035,16 @@ missions; KOF2002 and Magic Plus II do not have these additions. No window or pa
   control run without playback leaves P1 standing); controller 2's down and B during that playback move P2 (`p2pad`);
   Both plays controller 2's recorded inputs on P2 as well. The HUD names the side being recorded. Not checked: a real
   window, Random mode with mixed slots.
+
+## KOF98: stocks and MAX — 29 November 2026 (Claude)
+
+- Read in a probe build (`build/mx`, scripted training fight, RAM dumps): 0x1082e3 is P1's stock count (3 written:
+  three stock marks shown); A+B+C then spends one (3 to 2), sets 0x10 in 0x1081ed and starts the word at 0x1081ea at
+  about 0x4000, counting down about 16 a frame (0x20c0 500 frames later). An Extra fight differs in 0x1082d5/0x1084d5
+  (0 Advanced, 1 Extra) and 0x10a84c/0x10a85d; with the gauge kept at 0x80 the stock count stays 0 (the gauge never
+  rolls over). fbneo-training-mode writes MAX at +4/+8 from the gauge (0x1081ec, 0x1081f0); that is not what this
+  set's RAM shows.
+- games/kof98/src/refill.h Stocks(): Advanced fighters only, the refill side honoured. Unit cases in kof98_refill
+  (Advanced/Extra, side, MAX held only once activated); ctest 18/18.
+- Native (`build/mx/on`, `stocksonly`, `x2`): with both options, MAX activated at frame 6300 is still on at 7800 with
+  the stocks full; with stocks only, MAX ends as usual; side P2 leaves P1 without stocks, so its A+B+C does nothing.

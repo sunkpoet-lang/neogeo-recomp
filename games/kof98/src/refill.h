@@ -9,6 +9,10 @@
 //   side    Both, P1, P2
 //   speed   points a frame for the after-combo refill and the meter's fill up: Normal 4 (the first slice's), Instant,
 //           Fast 8, Slow 1
+// and, in Advanced only (read in this port's RAM: each fighter's mode 0x1082d5/0x1084d5, 0 Advanced, 1 Extra), the
+// stocks (0x1082e3/0x1084e3, three at most) kept full and an activated MAX (A+B+C: the flag 0x10 in 0x1081ed/0x1083ed,
+// its timer the word at 0x1081ea/0x1083ea, from 0x4000 down) kept from running out. fbneo-training-mode's kof98
+// script writes MAX at other offsets (+4 and +8 from the gauge); this port's own reading is used.
 #pragma once
 #include <cstdint>
 
@@ -31,6 +35,15 @@ template <class Board> void Refill(Board& b, int health, int meter, int side, in
         const uint8_t now = b.Peek8(pow);
         if (meter == 1) b.Poke8(pow, 0x80);
         if (meter == 2 && now < 0x80) b.Poke8(pow, uint8_t(now + step > 0x80 ? 0x80 : now + step)); // (the game takes a full gauge as it would)
+    }
+}
+template <class Board> void Stocks(Board& b, bool full, bool keepMax, int side) {
+    for (int p = 0; p < 2; ++p) {
+        if (side != 0 && side != p + 1) continue;
+        const uint32_t base = p ? 0x108200u : 0x108000u;
+        if (b.Peek8(base + 0x2d5) != 0) continue; // (Extra: no stocks)
+        if (full) b.Poke8(base + 0x2e3, 3);
+        if (keepMax && (b.Peek8(base + 0x1ed) & 0x10)) { b.Poke8(base + 0x1ea, 0x40); b.Poke8(base + 0x1eb, 0x00); }
     }
 }
 } // namespace cps2recomp::kof98::training

@@ -61,7 +61,8 @@
 - [x] 5.6c KOF98: combo counter with last-hit and total damage, after-combo health refill, meter always full and a facing-relative input history (Claude, 26 Nov).
 - [x] 5.6d KOF98: health and meter refills for both players or one, at Normal/Instant/Fast/Slow speed, the meter also filled up instead of always full (Claude, 29 Nov; games/kof98/src/refill.h, test kof98_refill).
 - [x] 5.6e KOF98: record P1 or both sides as well as the dummy; a P1 slot plays P1 back while controller 2 plays P2 (Claude, 29 Nov; games/kof98/src/side_tapes.h, test kof98_side_tapes, training state mark 0x4b39385a).
-- [ ] 5.6b Extend stun, maximum health and forced MAX settings, additional guard/reversal/recovery and optional missions only with native evidence and deterministic state tests.
+- [x] 5.6f KOF98: stocks always full and MAX never running out, Advanced only, read natively (mode 0x1082d5, stocks 0x1082e3, MAX flag 0x1081ed and timer 0x1081ea; fbneo writes other offsets) (Claude, 29 Nov).
+- [ ] 5.6b Extend stun and maximum health settings, additional guard/reversal/recovery and optional missions only with native evidence and deterministic state tests.
 - [ ] 5.7 Requalify KOF95/97/2002/Magic Plus II separately; keep CPS/SF integration a separate adapter task.
 - [x] 5.8a Automated player-box acceptance: old/off/on hashes/audio, paused load/reset freshness, online/replay inspection guards, screenshots/credits and isolated candidate.
 - [ ] 5.8b Human visual/controller/roster acceptance; full projectile/throw and product promotion gates remain open.
