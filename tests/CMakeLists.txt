@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 set(ROOT "${CMAKE_SOURCE_DIR}")
+add_compile_options(-UNDEBUG) # the tests check with assert, in every build type
 add_executable(kof2002_hitboxes_test kof2002_hitboxes_test.cpp)
 add_test(NAME kof2002_hitboxes COMMAND kof2002_hitboxes_test)
 add_executable(kof98_recovery_test kof98_recovery_test.cpp)
