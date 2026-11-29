@@ -23,16 +23,15 @@ struct Combo {
         const int diff = int(health) - int(now);
         if (diff > 0 && health != 0) {
             lastDamage = uint16_t(diff);
-            if (stunned) {
+            if (stunned || hits) { // a combo's hit, its last one landing as the dummy leaves hitstun included
                 if (hits == 0) total = 0;
                 ++hits;
                 total = uint16_t(total + diff);
             } else {
-                hits = 0;
                 total = uint16_t(diff); // a single hit that left no hitstun (a throw's last frame, chip)
             }
         }
-        if (stunned && hits) shown = hits;
+        if (hits) shown = hits;
         if (!stunned && hits) { ended = true; hits = 0; }
         health = now;
     }
