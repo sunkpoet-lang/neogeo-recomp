@@ -1022,3 +1022,16 @@ missions; KOF2002 and Magic Plus II do not have these additions. No window or pa
   HUD's HP/POW read-outs every 20 frames from frame 6040): Both/Normal, the dummy's HP back from 92 to 103 and both
   gauges from 2/28 to 128 within 40 frames; P1 only, the dummy left at HP 82, POW 4 while P1 refills; Slow, about one
   point a frame. Not checked: Advanced stocks after a filled gauge beyond what the read-outs show, a real window.
+
+## KOF98: recording P1 or both sides — 29 November 2026 (Claude)
+
+- games/kof98/src/side_tapes.h: each slot's side (Dummy, P1, Both) and player 1's tape beside the dummy's tape, whose
+  cursor, loop and random choice drive playback; a recovery response plays only the dummy's part. Training state mark
+  0x4b39385a; earlier states load with every slot Dummy. A state whose player 1 tape does not match its dummy tape is
+  refused.
+- tests/kof98_side_tapes_test.cpp (assert on): capture, facing, save/load, refusal, clearing. ctest 18/18.
+- Native, headless (`build/rs`, scripted training session; --keys runs dummy_record/stop/play): P1 recorded walking,
+  C, down+D, back for 130 frames, then played back with no P1 input: P1's input history and moves repeat them (the
+  control run without playback leaves P1 standing); controller 2's down and B during that playback move P2 (`p2pad`);
+  Both plays controller 2's recorded inputs on P2 as well. The HUD names the side being recorded. Not checked: a real
+  window, Random mode with mixed slots.

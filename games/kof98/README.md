@@ -80,8 +80,8 @@ history list; training panels sit immediately above the super meters. **Input > 
 panel** offers Automatic (training HUD), On, or Off. Keyboard, gamepad, dummy and
 compatible replay input all use the same effective board pads.
 
-The complete panels are25% smaller than the first recorder version, with12%
-transparency blended once over the actual game picture. Controls are composed on a3x presentation picture, preserving the recorder's
+The complete panels are 25% smaller than the first recorder version, with 12%
+transparency blended once over the actual game picture. Controls are composed on a 3x presentation picture, preserving the recorder's
 original font, reflection and glow instead of reducing artwork to224 lines first.
 Both interactive GPU/SDL presentation and offscreen GPU captures use this path;
 the menu layer remains above it. Raw native screenshots remain224-line images.
@@ -91,13 +91,16 @@ hashes and font notice are in [recorder artwork](../../assets/recorder-inputs/RE
 ### Three dummy slots
 
 Open **Features > Training > Recordings**. Choose **Selected slot** (1–3),
-then **Record selected slot**. P1 controls are routed to P2 while P1 is neutral;
-coin/Start/service inputs are omitted. **Stop dummy action** ends capture, up to
+then **Record selected slot**. **Record** chooses whose inputs: **Dummy (P2)**, as
+before, routes P1's controls to P2 while P1 is neutral; **P1** records your own fighter
+while controller 2 plays P2, and played back P1 repeats it while controller 2 still
+plays P2 (record a setup, then defend against it); **Both** records both controllers
+and plays both back. Coin/Start/service inputs are omitted. **Stop dummy action** ends capture, up to
 1,800 simulated frames per slot. Recording again replaces that slot only.
 
 Choose **Playback mode**: Once, Loop selected, or Random slots; then **Play
 selected slot**. Random chooses only populated slots, with deterministic saved
-PRNG state. Forward/backward follow the dummy's facing on every frame. **Clear
+PRNG state. Forward/backward follow each recorded fighter's facing on every frame. **Clear
 selected slot** removes one tape. Reset/end stop the action but retain tapes in
 the current process. F5/F9 save/load includes the tapes and playback cursor/seed;
 there is no separate persistent recording library yet.
