@@ -89,4 +89,19 @@ Branch `claude/kof-family-base` (worktree `D:/CPS2/neogeo-kof98-training`) from 
   of KOF98's select screen (groups of 512 constant-zero bytes written 1) changed only the debug display, the cursor and
   the clock: Omega Rugal and the EX versions have no cell of their own, so this method cannot find them. KOF97's
   Orochi characters are the same kind. KOF2002 arcade has no hidden characters known to us; not verified in its program.
+- Hidden characters, 29 November 2026: each select-screen code was played with scripted input, headless, against the
+  same run without it.
+  - KOF97 (`build/o97`): Orochi Iori (Start, Left/Right x3, A+C), then Orochi Leona (Start, Up/Down x3, B+D), then the
+    Orochi team (Start, Up, Left, Down, Right, Up, Down, B+C): each adds its boxes under the grid; without Start none.
+  - KOF98 (`build/d98`, probe build): Start held on Kyo sets bit 0 of 0x10a85a (0 without), and the game only ever adds
+    to that byte; Start on Rugal leaves it at 0. Pick count 0x10a84d (player 2: 0x10a85e), picks after it, Rugal cell
+    0x24, the pick taken the frame after the button goes down (`build/u98`).
+  - KOF98 Omega Rugal (`build/t98`, `build/p2`): with omega_rugal.h, Start on Rugal gives Omega Rugal in the fight for
+    player 1 and for player 2, plain Rugal without Start; Start on Kyo, Daimon and Andy ends with the same state hash
+    as the build before the change (575827b3 at frame 6000). A recorded match with Omega Rugal plays back with no
+    checksum difference (`build/orr`). check_kof_auto_replays.py kof98 passes (`build/ar98`).
+  - KOF2002 (`build/kus`, `build/oro`): Kusanagi's code changes Kyo into Kusanagi; Start held picks the Orochi team in
+    its Orochi versions.
+  - ctest in build/kof98: 16/16, now with assert on; kof98_combo had been failing with assert on (a chip hit as the
+    dummy left hitstun did not end the combo), fixed in combo.h.
 

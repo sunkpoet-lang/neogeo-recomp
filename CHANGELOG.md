@@ -4,6 +4,13 @@
 
 <!-- markdownlint-disable MD013 MD024 MD022 MD032 -->
 
+## [2026-11-29] - KOF family hidden characters and KOF98 training fixes
+
+- docs: record the KOF97 hidden-character codes in its README (images/orochi.png) and the hidden characters for the KOF family in the OpenSpec change (tasks 6.4, 6.5, validation)
+- feat(kof98): open Omega Rugal as the home versions do (hold Start and pick Rugal, either player; games/kof98/src/omega_rugal.h, test kof98_omega_rugal), with a hidden characters section in the KOF98 README
+- fix(training): the KOF98 combo counter ends a combo whose last hit lands as the dummy leaves hitstun, so the after-combo refill runs
+- test: build the tests with assert on in every build type (Release defined NDEBUG, so their asserts did not run)
+
 ## [2026-11-27] - KOF98 training combo counter and Neo Geo training adapters
 
 - docs: record the KOF2002 Orochi versions code (hold Start, then choose Yashiro, Shermie or Chris) in the README as checked with scripted input, with images/orochi.png comparing the screen with and without Start

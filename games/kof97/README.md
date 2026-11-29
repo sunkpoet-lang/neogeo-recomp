@@ -34,6 +34,21 @@ the other runs `cps-tunel join CODE --listen 7846` and then `kof97 --join 127.0.
 controls back N frames (1 by default). Online there are no save states, pausing, slowing, reset or cheats, and each
 player's backup RAM is left as it was. `--stress` runs GekkoNet's stress test on one PC.
 
+## Hidden characters
+
+The arcade set keeps its hidden characters behind codes on the member select screen (Advanced or Extra), and they
+work in this port as on the board, each checked with scripted input against a run without the code:
+
+- Orochi Iori: with the cursor on Iori, hold Start and press Left, Right, Left, Right, Left, Right, then A+C; a new
+  box for him appears under the grid.
+- Orochi Leona (after Orochi Iori): with the cursor on Leona, hold Start and press Up, Down, Up, Down, Up, Down, then
+  B+D.
+- The Orochi team (after both): hold Start and press Up, Left, Down, Right, Up, Down, then B+C; boxes for Chris,
+  Yashiro and Shermie appear.
+
+[images/orochi.png](images/orochi.png): left without the codes, right after all three. The directions move the cursor
+while Start is held; the codes still take.
+
 ## Its own sources
 
 `src/kof97.cpp` (runtime/neogeo_game.h): for now the Cheats page's infinite energy for each player, with the players'
