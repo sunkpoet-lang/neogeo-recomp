@@ -49,8 +49,7 @@ bool NeoGeoChat::Say(NeoGeoOnline &online) {
     }
     if (said == recomp::chat::Channel::Said::Sent) {
         const std::string who = Shown(online, online.ChatLocal());
-        // (match-spectators: a spectator's own lines marked as they are on the others' screens)
-        Add((online.Spectating() ? "(spec) " : "") + who, line, true, true);
+        Add(who, line, true, true);
         if (m_log) {
             m_log->Sent(who, line);
         }
@@ -92,15 +91,14 @@ void NeoGeoChat::Tick(NeoGeoOnline &online, uint64_t frame) {
                 Shown(online, online.ChatLocal()).c_str());
     }
     if (ready) {
-        // (match-spectators: each line with who said it; a spectator's marked "(spec)", and left off this player's
-        // screen with Mute spectators, still logged)
+        // (each line with who said it: the other player; match-spectators 7.1, only players' lines come)
         for (const NeoGeoOnline::Heard &heard : online.ChatHeardLines()) {
-            const std::string who = (heard.spectator ? "(spec) " : "") + (heard.name.empty() ? Shown(online, 1 - online.ChatLocal()) : heard.name);
-            const bool muted = heard.spectator && !online.Spectating() && cps2recomp::FeatureSetting("online_mute_spectators") != 0;
-            fprintf(stderr, "online: chat: %s%s: %s\n", muted ? "(muted) " : "", who.c_str(), heard.text.c_str());
-            if (!muted) {
-                Add(who, heard.text, false, true);
+            if (heard.spectator) {
+                continue;  // (none should come: the host drops spectators' chat; a stray one is not shown or logged)
             }
+            const std::string who = heard.name.empty() ? Shown(online, 1 - online.ChatLocal()) : heard.name;
+            fprintf(stderr, "online: chat: %s: %s\n", who.c_str(), heard.text.c_str());
+            Add(who, heard.text, false, true);
             if (m_log) {
                 m_log->Received(who, heard.text);
             }

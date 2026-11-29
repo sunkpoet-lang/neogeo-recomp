@@ -2,7 +2,8 @@
 """KOF95 spectators, chat and names on one PC (hidden, headless): a host/guest match, two spectators joining late
 (after 4 s and 12 s), lines said both ways (with accents) and by a spectator. Checks: the players agree frame by frame,
 each spectator's frames equal the players' from where it joined, every player line reaches the other player once,
-spectators get the players' lines, and the host's log names everyone. Also the same players' frames with no spectators.
+the chat stays the players' (no spectator gets their lines, a spectator's line reaches nobody: ForkAde's
+match-spectators 7), and the host's log names everyone. Also the same players' frames with no spectators.
 Usage: check_kof95_spectators.py EXE ROM OUT [FRAMES]"""
 from pathlib import Path
 import json, os, subprocess, sys, time
@@ -60,7 +61,8 @@ def run(case, port, spectators):
             'host_log_names': [n in text('host') for n in ['Rodrigo', 'Ana']],
         }
         c = result['chat']
-        ok = ok and c['host_got_guest_lines'] == [1, 1] and c['guest_got_host_lines'] == [1, 1] and all(c['host_log_names'])
+        ok = (ok and c['host_got_guest_lines'] == [1, 1] and c['guest_got_host_lines'] == [1, 1] and all(c['host_log_names'])
+              and c['players_got_spectator_line'] == [0, 0] and c['spectators_got_players_lines'] == [0, 0])
     result['passed'] = bool(ok)
     (d / 'result.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(result, ensure_ascii=False), flush=True)
